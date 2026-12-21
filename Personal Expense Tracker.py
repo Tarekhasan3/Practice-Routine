@@ -18,7 +18,13 @@ def P_E_T():
                 except:
                      hisab = []
                 s = input("Enter Your khoros name: ")
-                p = input("Enter Your prize name: ")
+                try:
+                    p = float(input("Enter Your prize name: "))
+                    if p<= 0:
+                        print("Amount must be positive!")
+                        continue
+                except ValueError:
+                    print("please Enter a Valid number!")
                 c = input("Enter Your Category name: ")
                 hisab.append({"dam": p, "name": s, "category": c})
                 with open ("expenses_2025-06-09.json","w")as f:
@@ -47,20 +53,29 @@ def P_E_T():
 
             elif choice == "4":
                 try:
-                    s = input("Enter delet Category name: ")
+                    s = input("Enter delet khoros name: ")
                     with open ("expenses_2025-06-09.json","r") as f:
-                           w = json.load(f)
-                    w = [one for one in w if one["category"] != s]
-                    with open ("expenses_2025-06-09.json","w") as f:
-                               json.dump(w,f)
+                        w = json.load(f)
+                    now = []
+                    avalevall = False
+                    for o in w:
+                        if o["name"] == s and avalevall == False:
+                            avalevall = True
+                            print("delet hoise",s)
+                        else:
+                            now.append(o)
+                    with open ("expenses_2025-06-09.json","w")as f:
+                        json.dump(hisab,f)
+                    if avalevall == False:
+                        print("This Name is not avalebll")
                 except:
-                    print("sorry This category is not in This file")  
+                    print("sorry, This file is not avalebll")  
 
             elif choice == "5":
                 try:
                     with open ("expenses_2025-06-09.json","r")as f:
                         w = json.load(f)
-                    with open ("expenses_2025-06-09.csv","w")as f2:
+                    with open ("expenses_2025-06-09.csv","w", newline="")as f2:
                         q = csv.writer(f2)
                         q.writerow(["Category","Name","Dam"])
                         for one in w:
