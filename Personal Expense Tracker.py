@@ -47,7 +47,7 @@ def P_E_T():
                     for one in w:
                         d.append(int(one["dam"]))
                         print(one["category"],one["dam"])
-                    print(sum(d))                    
+                    print("Total",sum(d))
                 except:
                     print("no list")
 
@@ -65,7 +65,7 @@ def P_E_T():
                         else:
                             now.append(o)
                     with open ("expenses_2025-06-09.json","w")as f:
-                        json.dump(hisab,f)
+                        json.dump(now,f)
                     if avalevall == False:
                         print("This Name is not avalebll")
                 except:
